@@ -1,4 +1,4 @@
-# QuickCart -- Real-Time E-Commerce & Order Processing Platform
+# QuickCart - Real-Time E-Commerce & Order Processing Platform
 
 QuickCart is a containerized e-commerce backend built with **FastAPI,
 PostgreSQL, Docker, Python, and AWS SQS**. It demonstrates asynchronous
