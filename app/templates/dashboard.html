@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickCart | Operations Center</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css?v=4">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/dashboard.js?v=5" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">&#128722;</div>
+            <h1>QuickCart</h1>
+            <span>OPERATIONS CENTER</span>
+        </div>
+
+        <nav class="navigation">
+            <a href="/dashboard" class="nav-item active">
+                <span>&#9638;</span> Overview
+            </a>
+            <a href="#orders" class="nav-item">
+                <span>&#9776;</span> Orders
+            </a>
+            <a href="#inventory" class="nav-item">
+                <span>&#9636;</span> Inventory
+            </a>
+            <a href="#analytics" class="nav-item">
+                <span>&#9641;</span> Analytics
+            </a>
+            <a href="#services" class="nav-item">
+                <span>&#9881;</span> System Health
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="system-dot"></span>
+                <div>
+                    <strong>System Monitor</strong>
+                    <small id="sidebar-system-text">Checking services...</small>
+                </div>
+            </div>
+
+            <div class="version">QUICKCART v1.0.0</div>
+
+            <div class="aws-brand">
+                <strong>aws</strong>
+                <span>Powered by AWS</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="welcome">
+                <h1>Welcome to QuickCart</h1>
+                <p>Real-Time E-Commerce Operations Dashboard</p>
+            </div>
+
+            <div class="header-right">
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    <strong>Live Data</strong>
+                    <span class="live-separator">&#8226;</span>
+                    <span id="last-updated">Connecting...</span>
+                    <button id="refresh-button" type="button" title="Refresh dashboard">
+                        &#8635;
+                    </button>
+                </div>
+
+                <div class="user-avatar" title="QuickCart Admin">&#9679;</div>
+            </div>
+        </header>
+
+        <!-- KPI CARDS -->
+        <section class="metrics-grid">
+
+            <article class="metric-card orders-card">
+                <div class="metric-icon">&#128722;</div>
+                <div class="metric-content">
+                    <span>Total Orders</span>
+                    <strong id="total-orders">--</strong>
+                    <small>All recorded orders</small>
+                </div>
+                <span class="metric-decoration">&#8599;</span>
+            </article>
+
+            <article class="metric-card completed-card">
+                <div class="metric-icon">&#10003;</div>
+                <div class="metric-content">
+                    <span>Completed</span>
+                    <strong id="completed-orders">--</strong>
+                    <small>Successfully processed</small>
+                </div>
+                <span class="metric-decoration">&#10003;</span>
+            </article>
+
+            <article class="metric-card processing-card">
+                <div class="metric-icon">&#8635;</div>
+                <div class="metric-content">
+                    <span>Processing</span>
+                    <strong id="processing-orders">--</strong>
+                    <small>Currently in progress</small>
+                </div>
+                <span class="metric-decoration">&#8635;</span>
+            </article>
+
+            <article class="metric-card stock-card">
+                <div class="metric-icon">&#9671;</div>
+                <div class="metric-content">
+                    <span>Total Stock</span>
+                    <strong id="total-stock">--</strong>
+                    <small id="product-count">Across all products</small>
+                </div>
+                <span class="metric-decoration">&#9638;</span>
+            </article>
+
+        </section>
+
+        <!-- SERVICE STATUS -->
+        <section class="services-grid" id="services">
+
+            <article class="service-card">
+                <div class="service-icon">&#9636;</div>
+                <div class="service-info">
+                    <h3>API Service</h3>
+                    <div class="service-state">
+                        <span class="status-dot" id="api-dot"></span>
+                        <strong id="api-status">Checking</strong>
+                    </div>
+                    <small>FastAPI Application</small>
+                </div>
+                <div class="service-extra">
+                    <strong id="api-extra">--</strong>
+                    <small>Service</small>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">&#9881;</div>
+                <div class="service-info">
+                    <h3>Order Worker</h3>
+                    <div class="service-state">
+                        <span class="status-dot" id="worker-dot"></span>
+                        <strong id="worker-status">Checking</strong>
+                    </div>
+                    <small>SQS Processor</small>
+                </div>
+                <div class="service-extra">
+                    <strong id="worker-extra">--</strong>
+                    <small>Worker</small>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">&#9671;</div>
+                <div class="service-info">
+                    <h3>Inventory Monitor</h3>
+                    <div class="service-state">
+                        <span class="status-dot" id="inventory-dot"></span>
+                        <strong id="inventory-status">Checking</strong>
+                    </div>
+                    <small>Stock Tracking</small>
+                </div>
+                <div class="service-extra chart-symbol">&#9638;</div>
+            </article>
+
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="analytics-grid" id="analytics">
+
+            <article class="analytics-panel">
+                <div class="analytics-heading">
+                    <div>
+                        <h2>Order Distribution</h2>
+                        <p>Completed, processing and other orders</p>
+                    </div>
+                    <span class="panel-tag">LIVE ANALYTICS</span>
+                </div>
+
+                <div class="chart-container doughnut-container">
+                    <canvas id="orderChart"></canvas>
+                </div>
+            </article>
+
+            <article class="analytics-panel">
+                <div class="analytics-heading">
+                    <div>
+                        <h2>Inventory Analytics</h2>
+                        <p>Available stock by product</p>
+                    </div>
+                    <span class="panel-tag">STOCK DATA</span>
+                </div>
+
+                <div class="chart-container inventory-chart-container">
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- INVENTORY AND ORDERS -->
+        <section class="data-grid">
+
+            <article class="data-panel" id="inventory">
+
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <div class="panel-icon">&#9671;</div>
+                        <div>
+                            <h2>Inventory Overview</h2>
+                            <p>Current product availability</p>
+                        </div>
+                    </div>
+
+                    <a href="#inventory" class="view-button">
+                        View All <span>&#8594;</span>
+                    </a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Image</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventory-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading inventory...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel-footer">
+                    <span id="low-stock-count">Checking stock...</span>
+                    <span id="product-result-count"></span>
+                </div>
+            </article>
+
+            <article class="data-panel" id="orders">
+
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <div class="panel-icon">&#9776;</div>
+                        <div>
+                            <h2>Recent Orders</h2>
+                            <p>Latest platform activity</p>
+                        </div>
+                    </div>
+
+                    <a href="#orders" class="view-button">
+                        View All <span>&#8594;</span>
+                    </a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orders-body">
+                            <tr>
+                                <td colspan="4" class="empty-state">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel-footer">
+                    <span>Latest order transactions</span>
+                    <span id="order-result-count"></span>
+                </div>
+            </article>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <div class="footer-left">
+                <span class="footer-chart">&#9638;</span>
+                <strong>QuickCart Operations Center</strong>
+                <span class="footer-divider"></span>
+                <span>FastAPI</span>
+                <span>&#8226;</span>
+                <span>PostgreSQL</span>
+                <span>&#8226;</span>
+                <span>AWS SQS</span>
+                <span>&#8226;</span>
+                <span>Docker</span>
+            </div>
+
+            <div class="footer-right">
+                <span class="footer-status-dot"></span>
+                <strong id="footer-system-status">Checking Systems</strong>
+                <span class="footer-divider"></span>
+                <span>v1.0.0</span>
+            </div>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
+

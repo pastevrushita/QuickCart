@@ -1,0 +1,5 @@
+{
+  "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-south-1:515618610600:quickcart-order-dlq\",\"maxReceiveCount\":\"3\"}",
+  "VisibilityTimeout": "60",
+  "ReceiveMessageWaitTimeSeconds": "10"
+}
