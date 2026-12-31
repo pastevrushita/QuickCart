@@ -1,12 +1,8 @@
 # QuickCart - Real-Time E-Commerce & Order Processing Platform
 
-QuickCart is a containerized e-commerce backend built with **FastAPI,
-PostgreSQL, Docker, Python, and AWS SQS**. It demonstrates asynchronous
-order processing using a message queue and an independent background
-worker.
+QuickCart is a containerized e-commerce backend built using Python, FastAPI, PostgreSQL, Docker, and AWS services. It demonstrates REST API development, asynchronous order processing, database management, CI automation, containerization, and application monitoring.
 
-The project focuses on backend development, containerization, AWS
-integration, database management, and reliable event processing.
+The project combines backend development and DevOps practices to demonstrate how an e-commerce application can be developed, tested, containerized, and monitored.
 
 ## Architecture
 
@@ -72,6 +68,8 @@ an independent Python background worker.
 -   Separate API, database, and worker containers.
 -   Persistent PostgreSQL Docker volume.
 -   Database health checks and service dependencies.
+
+
 
 ## Technology Stack
 
