@@ -16,7 +16,7 @@ stores product and order data, and Amazon SQS delivers order events to
 an independent Python background worker.
 
 
-![QuickCart Architecture](architecture.png)
+![QuickCart Architecture](docs/architecture.png)
 
 **Supporting AWS components:**
 
