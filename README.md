@@ -1,8 +1,12 @@
 # QuickCart - Real-Time E-Commerce & Order Processing Platform
 
-QuickCart is a containerized e-commerce backend built using Python, FastAPI, PostgreSQL, Docker, and AWS services. It demonstrates REST API development, asynchronous order processing, database management, CI automation, containerization, and application monitoring.
+QuickCart is a containerized e-commerce backend built with **FastAPI,
+PostgreSQL, Docker, Python, and AWS SQS**. It demonstrates asynchronous
+order processing using a message queue and an independent background
+worker.
 
-The project combines backend development and DevOps practices to demonstrate how an e-commerce application can be developed, tested, containerized, and monitored.
+The project focuses on backend development, containerization, AWS
+integration, database management, and reliable event processing.
 
 ## Architecture
 
@@ -10,6 +14,7 @@ QuickCart uses an event-driven architecture to process e-commerce orders
 asynchronously. The FastAPI backend handles client requests, PostgreSQL
 stores product and order data, and Amazon SQS delivers order events to
 an independent Python background worker.
+
 
 ![QuickCart Architecture](architecture.png)
 
@@ -69,8 +74,6 @@ an independent Python background worker.
 -   Persistent PostgreSQL Docker volume.
 -   Database health checks and service dependencies.
 
-
-
 ## Technology Stack
 
   Category             Technologies
@@ -85,6 +88,8 @@ an independent Python background worker.
   API Documentation    Swagger UI
   Container Registry   Amazon ECR
   Version Control      Git, GitHub
+  CI/CD                Jenkins
+  Monitoring           Prometheus, Grafana
 
 ## Getting Started
 
@@ -144,6 +149,8 @@ docker compose ps
   API            http://localhost:8000
   Swagger UI     http://localhost:8000/docs
   Health Check   http://localhost:8000/health
+  Prometheus     http://localhost:9090
+  Grafana        http://localhost:3000
 
 ### 5. View application logs
 
@@ -179,6 +186,7 @@ database contents.
   GET      `/products/{product_id}`   Retrieve a product
   POST     `/orders/create`           Create an order
   GET      `/orders/`                 Retrieve orders
+  GET      `/metrics/`                Application metrics
 
 ### Example: Create an Order
 
@@ -227,8 +235,7 @@ ORDER_PLACED:<order_id>
 ```
 
 PostgreSQL's unique constraint prevents duplicate event records.
-Duplicate deliveries are detected and skipped so that an event is not
-processed repeatedly.
+Duplicate deliveries are detected and skipped.
 
 ### Retry and Dead Letter Queue
 
@@ -251,11 +258,9 @@ project:
 -   CloudWatch log group.
 -   VPC and security group configuration.
 -   RDS DB subnet group preparation.
+-   Lambda handler package.
 
-**Deployment status:** The application has been tested using local
-Docker Compose with AWS SQS integration. The ECS cluster and related
-IAM/logging resources were prepared, but the application has not been
-deployed to ECS and the database has not been deployed to RDS.
+**Deployment status:** TThe application has been tested using local Docker Compose with AWS SQS integration. Jenkins CI and application monitoring have been configured. The Lambda handler was packaged and tested locally with mocked events. The ECS cluster and related IAM/logging resources were prepared, but the application has not been deployed to ECS and the database has not been deployed to RDS.
 
 ## Testing and Validation
 
@@ -271,6 +276,11 @@ The following scenarios have been tested:
 -   Invalid message handling.
 -   SQS retry and DLQ configuration.
 -   Docker container startup and health verification.
+-   Jenkins pipeline and automated API tests.
+-   Prometheus metrics endpoint and target verification.
+-   Grafana dashboard configuration.
+-   API request-rate and response-time monitoring.
+-   Lambda handler testing with mocked events.
 
 ## Current Limitations
 
