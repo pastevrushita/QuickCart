@@ -15,11 +15,7 @@ asynchronously. The FastAPI backend handles client requests, PostgreSQL
 stores product and order data, and Amazon SQS delivers order events to
 an independent Python background worker.
 
-<<<<<<< HEAD
 ![QuickCart Architecture](architecture.png)
-=======
-![QuickCart Architecture](docs/architecture.png)
->>>>>>> 25dd502 (Add QuickCart architecture diagram)
 
 **Supporting AWS components:**
 
