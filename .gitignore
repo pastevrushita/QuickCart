@@ -7,3 +7,30 @@ __pycache__/
 *.pyc
 .pytest_cache/
 quickcart_backup.sql
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.log
+
+# Python environment
+venv/
+.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+
+# Temporary files
+*.backup
+*.log
+
+# Generated Lambda package
+lambda_package/
+*.zip
