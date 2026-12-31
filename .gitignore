@@ -34,3 +34,6 @@ __pycache__/
 # Generated Lambda package
 lambda_package/
 *.zip
+
+# Old worker backup
+app/services/order_worker_before_idempotency.py
